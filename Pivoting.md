@@ -10,13 +10,13 @@ Forward a port on your local machine to port on a target machine, using the ssh 
 **Pivot host:** The host you are SSHing to. The target host:port combination has to be reachable by the pivot host.  
   
 **EXAMPLES**  
-Forward local port 6543 to a postgresql server listening on localhost only on target host.  
-`ssh -L 6543:localhost:5432 postgresql.host`  
-`psql -h 127.0.0.1 -p 6543`  
+Forward local port 6543 to a postgresql server listening on localhost only on `psqlhost`.  
+`user@lanhost$ ssh -L 6543:localhost:5432 psqlhost`  
+`user@lanhost$ psql -h 127.0.0.1 -p 6543`  
   
 Forward local port 8080 to `lanwebserver` port 80, pivoting through `dmzwebhost`  
-`ssh -L 8080:lanwebserver:80 dmzwebhost`  
-`curl http://127.0.0.1:8080`  
+`user@lanhost$ ssh -L 8080:lanwebserver:80 dmzwebhost`  
+`user@lanhost$ curl http://127.0.0.1:8080`  
   
 You can also forward ports to multiple hosts in a single SSH connection.  
 `ssh -L 8080:lanwebserver:80 -L 9090:2lanwebserver:80 dmzwebhost`  
@@ -32,9 +32,12 @@ Forward a port on the remote pivot host to a port on a host the initiating clien
 
 **EXAMPLES**  
 Allow `internethost` on the other side of a firewall to access a locally listening web server  
-`ssh -R 8080:localhost:80 internethost`  
-**internet host:** `curl http://127.0.0.1:8080`  
+`user@lanhost1$ ssh -R 8080:localhost:80 internethost`  
+`user@internethost$ curl http://127.0.0.1:8080`  
   
-Allow `internethost` to ssh to `lanhost` on your local network  
-`ssh -R 2222:lanhost:22 internethost`  
-**internet host:** `ssh -p 2222 127.0.0.1`
+Allow `internethost` to ssh to `lanhost2` on your local network  
+`user@lanhost1$ ssh -R 2222:lanhost:22 internethost`  
+`user@internethost$ ssh -p 2222 127.0.0.1`
+
+Forward 10000 on `internethost` to 8080 on `lanhost2`, and 20000 on `internethost` to 8443 on `lanhost3`  
+`user@lanhost1$ ssh -R 10000:lanhost2:8080 -R 20000:lanhost3:8443 internethost`  
