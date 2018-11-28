@@ -12,6 +12,26 @@ Forward a port on your local machine to port on a target machine, using the ssh 
 **EXAMPLES**  
 Forward local port 6543 to a postgresql server listening on localhost only on target host.  
 `ssh -L 6543:localhost:5432 postgresql.host`  
+`psql -h 127.0.0.1 -p 6543`  
   
 Forward local port 8080 to `lanwebserver` port 80, pivoting through `dmzwebhost`  
-`ssh -L 8080:lanwebserver:80 dmzwebhost`
+`ssh -L 8080:lanwebserver:80 dmzwebhost`  
+`curl http://127.0.0.1:8080`  
+## Remote Port Forwarding  
+Forward a port on the remote pivot host to a port on a host the initiating client can communicate with.  
+  
+`ssh -R <remote port>:<target host>:<target port> <pivot host>`  
+  
+**Remote port:** Port on the pivot host that will be forwarded to the target host:port  
+**Target host:** Host that contains the port you are forwarding to. If listed as "localhost", this refers to the initiating client.  
+**Target port:** Port on the target host accessible by the initiating client.  
+**Pivot host:** The host that contains the port that will be forwarded to the target host:port.  
+
+**EXAMPLES**  
+Allow `internethost` on the other side of a firewall to access a locally listening web server  
+`ssh -R 8080:localhost:80 internethost`  
+**internet host:** `curl http://127.0.0.1:8080`  
+  
+Allow `internethost` to ssh to `lanhost` on your local network  
+`ssh -R 2222:lanhost:22 internethost`  
+**internet host:** `ssh -p 2222 127.0.0.1`
