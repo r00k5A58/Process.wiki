@@ -50,8 +50,22 @@ SSH to a remote, unreachable host by jumping through an intermediary ssh host.
   
 **EXAMPLES**  
 Imagine the following network path:  
-`attack` --- `dmzhost` --- `serverhost` --- `workstation` --- `admintarget`  
-We could forward a port from our local `attack` machine to the `admintarget` host with the following command.  
+`attacker` --- `dmzhost` --- `serverhost` --- `workstation` --- `admintarget`  
+We could forward a port from our local `attacker` machine to the `admintarget` host with the following command.  
   
-`user@attack$ ssh -J dmzhost,serverhost -L 5432:admintarget:5432 workstation`  
-`user@attack$ psql -h 127.0.0.1 -p 5432`
+`user@attacker$ ssh -J dmzhost,serverhost -L 5432:admintarget:5432 workstation`  
+`user@attacker$ psql -h 127.0.0.1 -p 5432`  
+# Dynamic Port Forward
+Create a SOCKS proxy on a local port. All traffic funneled through the SOCKS proxy will transit through the SSH tunnel and connect to the target server via the pivot host. SOCKS4 and SOCKS5 are supported in modern SSH.  
+  
+`ssh -D <proxy port> <pivot host>`  
+  
+**Proxy port:** Local port on the initiating client. Set proxy applications (browser proxy settings, proxychains, etc) to this port.  
+**Pivot host:** The host the proxied traffic will connect from.  
+  
+**EXAMPLES**  
+Imagine you've compromised a host on an internal network and have SSH access to that host. On the same protected network as your compromised host are several web servers you would like to access.  
+`attacker` --- (firewall) --- `pivothost` --- `webserver`  
+  
+`user@attacker$ ssh -D 8081 pivothost`  
+`user@attacker$ curl -x socks5://127.0.0.1:8081 http://webserver/`  
