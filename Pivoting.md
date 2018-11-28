@@ -19,7 +19,7 @@ Forward local port 8080 to `lanwebserver` port 80, pivoting through `dmzwebhost`
 `curl http://127.0.0.1:8080`  
   
 You can also forward ports to multiple hosts in a single SSH connection.  
-`ssh -L 8080:lanwebserver:80 9090:2lanwebserver:80 dmzwebhost`  
+`ssh -L 8080:lanwebserver:80 -L 9090:2lanwebserver:80 dmzwebhost`  
 ## Remote Port Forwarding  
 Forward a port on the remote pivot host to a port on a host the initiating client can communicate with.  
   
