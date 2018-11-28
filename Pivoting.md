@@ -54,3 +54,5 @@ Imagine the following network path:
 `attack` --- `dmzhost` --- `serverhost` --- `clienthost` --- `admintarget`  
 We could forward a port from our local `attack` machine to the `admintarget` host with the following command.  
   
+`user@attack$ ssh -J dmzhost,serverhost -L 5432:admintarget:5432 clienthost`  
+`user@attack$ psql -h 127.0.0.1 -p 5432`
