@@ -41,3 +41,16 @@ Allow `internethost` to ssh to `lanhost2` on your local network
 
 Forward 10000 on `internethost` to 8080 on `lanhost2`, and 20000 on `internethost` to 8443 on `lanhost3`  
 `user@lanhost1$ ssh -R 10000:lanhost2:8080 -R 20000:lanhost3:8443 internethost`  
+## ProxyJump
+SSH to a remote, unreachable host by jumping through an intermediary ssh host.   
+  
+`ssh -J <jump host> <target host>`  
+  
+**Jump host:** Intermediary host that has server access to our client and client access to our intended server. Obeys [user@]address[:port] syntax if necessary. Can support multiple hops by comma separating additional jump hosts.
+**Target host:** Intended ssh destination.  
+  
+**EXAMPLES**  
+Imagine the following network path:
+`client` --- `dmzhost` --- `serverhost` --- `clienthost` --- `admintarget`
+We could forward a port from our local attack machine to the `admintarget` host with the following command.  
+  
