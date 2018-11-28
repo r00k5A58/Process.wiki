@@ -35,7 +35,7 @@ Allow `internethost` on the other side of a firewall to access a locally listeni
 `user@internethost$ curl http://127.0.0.1:8080`  
   
 Allow `internethost` to ssh to `lanhost2` on your local network  
-`user@lanhost1$ ssh -R 2222:lanhost:22 internethost`  
+`user@lanhost1$ ssh -R 2222:lanhost2:22 internethost`  
 `user@internethost$ ssh -p 2222 127.0.0.1`
 
 Forward 10000 on `internethost` to 8080 on `lanhost2`, and 20000 on `internethost` to 8443 on `lanhost3`  
