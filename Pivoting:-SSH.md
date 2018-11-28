@@ -45,7 +45,7 @@ SSH to a remote, unreachable host by jumping through an intermediary ssh host.
   
 `ssh -J <jump host> <target host>`  
   
-**Jump host:** Intermediary host that has server access to our client and client access to our intended server. Obeys [user@]address[:port] syntax if necessary. Can support multiple hops by comma separating additional jump hosts.
+**Jump host:** Intermediary host that has server access to our client and client access to our intended server. Obeys [user@]address[:port] syntax if necessary. Can support multiple hops by comma separating additional jump hosts.  
 **Target host:** Intended ssh destination.  
   
 **EXAMPLES**  
