@@ -51,6 +51,6 @@ SSH to a remote, unreachable host by jumping through an intermediary ssh host.
   
 **EXAMPLES**  
 Imagine the following network path:  
-`client` --- `dmzhost` --- `serverhost` --- `clienthost` --- `admintarget`  
-We could forward a port from our local attack machine to the `admintarget` host with the following command.  
+`attack` --- `dmzhost` --- `serverhost` --- `clienthost` --- `admintarget`  
+We could forward a port from our local `attack` machine to the `admintarget` host with the following command.  
   
