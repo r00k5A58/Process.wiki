@@ -25,7 +25,7 @@ Forward a port on the remote pivot host to a port on a host the initiating clien
 `ssh -R <remote port>:<target host>:<target port> <pivot host>`  
   
 **Remote port:** Port on the pivot host that will be forwarded to the target host:port  
-**Target host:** Host that contains the port you are forwarding to. If listed as "localhost", this refers to the initiating client.  
+**Target host:** Host that contains the port you are forwarding to. Must be accessible from the initiating client's perspective. If listed as "localhost", this refers to the initiating client.  
 **Target port:** Port on the target host accessible by the initiating client.  
 **Pivot host:** The host that contains the port that will be forwarded to the target host:port.  
 
