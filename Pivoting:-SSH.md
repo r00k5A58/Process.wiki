@@ -1,5 +1,4 @@
-# SSH
-## Local Port Forward
+# Local Port Forward
 Forward a port on your local machine to port on a target machine, using the ssh destination as a pivot.  
   
 `ssh -L <local port>:<target host>:<target port> <pivot host>`  
@@ -20,7 +19,7 @@ Forward local port 8080 to `lanwebserver` port 80, pivoting through `dmzwebhost`
   
 You can also forward ports to multiple hosts in a single SSH connection.  
 `ssh -L 8080:lanwebserver:80 -L 9090:2lanwebserver:80 dmzwebhost`  
-## Remote Port Forwarding  
+# Remote Port Forwarding  
 Forward a port on the remote pivot host to a port on a host the initiating client can communicate with.  
   
 `ssh -R <remote port>:<target host>:<target port> <pivot host>`  
@@ -41,7 +40,7 @@ Allow `internethost` to ssh to `lanhost2` on your local network
 
 Forward 10000 on `internethost` to 8080 on `lanhost2`, and 20000 on `internethost` to 8443 on `lanhost3`  
 `user@lanhost1$ ssh -R 10000:lanhost2:8080 -R 20000:lanhost3:8443 internethost`  
-## ProxyJump
+# ProxyJump
 SSH to a remote, unreachable host by jumping through an intermediary ssh host.   
   
 `ssh -J <jump host> <target host>`  
